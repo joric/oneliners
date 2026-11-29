@@ -42,6 +42,10 @@ class Solution:
     def friendRequests(self, n: int, r: list[list[int]], q: list[list[int]]) -> list[bool]:
         t=c='%c'*n%(*range(n),);return[all((c:=t.replace(t[u],t[v]))[x]!=c[y]for x,y in r)>0!=(t:=c)for u,v in q]
 
+class Solution:
+    def friendRequests(self, n: int, r: list[list[int]], q: list[list[int]]) -> list[bool]:
+        t=range(n);return[all(c[x]-c[y]for x,y in r)>0!=(t:=c)for u,v in q if(c:=[(i,t[v])[i==t[u]]for i in t])]
+
 test('''
 2076. Process Restricted Friend Requests
 Hard

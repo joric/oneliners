@@ -6,8 +6,25 @@ class Solution:
     def minimumAverageDifference(self, nums: List[int]) -> int:
         return (lambda p,l:min((abs((p[-1]-p[i])//(l-i-1 or 1)-(p[i])//(i+1)),i) for i,x in enumerate(nums))[1])(list(accumulate(nums)),len(nums))
 
-test('''
+class Solution:
+    def minimumAverageDifference(self, a: List[int]) -> int:
+        return(lambda p,l:min((abs((p[-1]-p[i])//(l-i-1 or 1)-(p[i])//(i+1)),i)for i,x in enumerate(a))[1])([*accumulate(a)],len(a))
 
+# https://leetcode.com/problems/minimum-average-difference/solutions/2878311/python-shortest-one-liner-by-noahbres-cq71/?envType=daily-question&envId=2026-12-08
+
+class Solution:
+    def minimumAverageDifference(self, a: List[int]) -> int:
+       t=sum(a);return min((abs(x//-~i-((y:=len(a)+~i)and(t-x)//y)),i)for i,x in enumerate(accumulate(a)))[1]
+
+class Solution:
+    def minimumAverageDifference(self, a: List[int]) -> int:
+       t=sum(a);return min((abs(x//-~i-(t-x)//(~i%len(a)or 1)),i)for i,x in enumerate(accumulate(a)))[1]
+
+class Solution:
+    def minimumAverageDifference(self, a: List[int]) -> int:
+       return min((abs(x//-~i-(sum(a)-x)//(~i%len(a)or 1)),i)for i,x in enumerate(accumulate(a)))[1]
+
+test('''
 2256. Minimum Average Difference
 Medium
 

@@ -20,9 +20,13 @@ class Solution:
     def minimumAverageDifference(self, a: List[int]) -> int:
        t=sum(a);return min((abs(x//-~i-(t-x)//(~i%len(a)or 1)),i)for i,x in enumerate(accumulate(a)))[1]
 
-class Solution:
+class Solution: # TLE
     def minimumAverageDifference(self, a: List[int]) -> int:
        return min((abs(x//-~i-(sum(a)-x)//(~i%len(a)or 1)),i)for i,x in enumerate(accumulate(a)))[1]
+
+class Solution:
+    def minimumAverageDifference(self, a: List[int]) -> int:
+        x=0;t=sum(a);return min((abs((x:=x+v)//-~i-(t-x)//(~i%len(a)or 1)),i)for i,v in enumerate(a))[1]
 
 test('''
 2256. Minimum Average Difference

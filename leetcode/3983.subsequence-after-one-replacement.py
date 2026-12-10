@@ -23,6 +23,10 @@ class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
         return[b:=s,[(b:=b[c==b[:1]or s==b:])>(s:=s[c==s[:1]:])for c in t]]and''==b
 
+class Solution:
+    def canMakeSubsequence(self, s: str, t: str) -> bool:
+        b=s;[(b:=b[c==b[:1]or s==b:])>(s:=s[c==s[:1]:])for c in t];return''==b
+
 test('''
 3983. Subsequence After One Replacement
 Medium

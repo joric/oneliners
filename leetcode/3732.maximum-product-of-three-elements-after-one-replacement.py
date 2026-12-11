@@ -6,6 +6,12 @@ class Solution:
     def maxProduct(self, a: List[int]) -> int:
         return prod(nlargest(2,map(abs,a)))*10**5
 
+# POTD 2026-12-12
+
+class Solution:
+    def maxProduct(self, a: List[int]) -> int:
+        return abs(prod(nlargest(2,a,abs)))*10**5
+
 test('''
 3732. Maximum Product of Three Elements After One Replacement
 Medium

@@ -56,6 +56,12 @@ class Solution:
     def findFarmland(self, g: List[List[int]]) -> List[List[int]]:
         e=enumerate;return[(i,j,*(f:=lambda i,j:g[i:]and g[i][j:]and g[i][j]and(setitem(g[i],j,0)or map(max,zip(f(i+1,j),f(i,j+1),(i,j))))or(0,0))(i,j))for i,r in e(g)for j,v in e(r)if v]
 
+# POTD 2026-12-14
+
+class Solution:
+    def findFarmland(self, g: List[List[int]]) -> List[List[int]]:
+        e=enumerate;return[*{(k:=i and g[i-1][j]or j and r[j-1]or(i,j)):setitem(r,j,k)or(*k,i,j)for i,r in e(g)for j,v in e(r)if v}.values()]
+
 test('''
 1992. Find All Groups of Farmland
 Medium

@@ -48,6 +48,10 @@ class Solution:
     def longestSubarray(self, a: List[int]) -> int:
         n=len(a);s=setitem;l=[1]*n;r=[1]*n;[s(l,i,l[i-1]+1)for i in range(1,n)if a[i-1]<=a[i]];[s(r,i,r[i+1]+1)for i in range(n-2,-1,-1)if a[i]<=a[i+1]];return max([min(n,max(l)+1)]+[l[i-1]+1+r[i+1]for i in range(1,n-1)if a[i-1]<=a[i+1]])
 
+class Solution:
+    def longestSubarray(self, a: List[int]) -> int:
+        n=len(a);r,s=range,setitem;p=[1]*n;q=[1]*n;[s(p,i,p[i-1]+1)for i in r(1,n)if a[i-1]<=a[i]];[s(q,i,q[i+1]+1)for i in r(n-2,-1,-1)if a[i]<=a[i+1]];return max([min(n,max(p)+1)]+[p[i-1]+1+q[i+1]for i in r(1,n-1)if a[i-1]<=a[i+1]])
+
 test('''
 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element
 Medium

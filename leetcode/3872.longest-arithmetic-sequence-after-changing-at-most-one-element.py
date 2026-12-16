@@ -24,6 +24,10 @@ class Solution:
     def longestArithmetic(self,a:List[int])->int:
         return min(len(a),2+max((l:=(g:=lambda b,c=0:[c:=c*(x==y)+1for x,y in zip([a]+b,b)])(b:=[.1,*map(sub,a[1:],a),.1]))+[1+(2*w==x+y)*p+q*(2*z==x+y)for w,p,x,y,z,q in zip(b,l,b[1:],b[2:],b[3:],g(b[::-1])[-4::-1])]))
 
+class Solution:
+    def longestArithmetic(self,a:List[int])->int:
+        g=lambda b,c=0:[c:=c*(x==y)+1for x,y in zip([a]+b,b)];l=g(b:=[.1,*map(sub,a[1:],a),.1]);return min(len(a),2+max(l+[1+(2*w==x+y)*p+q*(2*z==x+y)for w,p,x,y,z,q in zip(b,l,b[1:],b[2:],b[3:],g(b[::-1])[-4::-1])]))
+
 test('''
 3872. Longest Arithmetic Sequence After Changing At Most One Element
 Medium

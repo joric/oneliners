@@ -19,6 +19,10 @@ class Solution:
     def minimumCost(self, a: List[int], c: List[int], k: int) -> int:
         r=[(0,u:=sum(c))];[r:=[(min(g+p*(h-u)+k*h for g,h in r),u)]+r for p,y in zip(accumulate(a),c)if[u:=u-y]];return r[0][0]
 
+class Solution:
+    def minimumCost(self, a: List[int], c: List[int], k: int) -> int:
+        r=[(0,u:=sum(c))];[r:=[(min(g+(p+k)*h for g,h in r)-p*(u:=u-y),u)]+r for p,y in zip(accumulate(a),c)];return r[0][0]
+
 test('''
 3500. Minimum Cost to Divide Array Into Subarrays
 Hard

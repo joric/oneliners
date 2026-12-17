@@ -31,6 +31,14 @@ class Solution:
     def minimumCost(self, a: List[int], c: List[int], k: int) -> int:
         r={(u:=sum(c)):0};[setitem(r,u:=u-y,min(r[h]+h*(p+k)for h in r)-p*u)for p,y in zip(accumulate(a),c)];return r[0]
 
+class Solution: # TLE
+    def minimumCost(self, a: List[int], c: List[int], k: int) -> int:
+        return(f:=cache(lambda i:(t:=sum(c[i:]))and min(f(j)+sum(a[i:j],k)*t for j in range(1001,i,-1))))(0)
+
+class Solution:
+    def minimumCost(self, a: List[int], c: List[int], k: int) -> int:
+        u=sum(c);r={u:0};[setitem(r,u:=u-y,min(r[h]+h*(p+k)for h in r)-p*u)for p,y in zip(accumulate(a),c)];return r[0]
+
 test('''
 3500. Minimum Cost to Divide Array Into Subarrays
 Hard

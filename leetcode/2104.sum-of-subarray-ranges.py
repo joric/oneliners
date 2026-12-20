@@ -14,6 +14,18 @@ class Solution:
     def subArrayRanges(self, a: List[int]) -> int:
         return sum(sum(accumulate(map(g,a[i:]),max))for g in(int,neg)for i in range(999))
 
+class Solution:
+    def subArrayRanges(self, a: List[int]) -> int:
+        return sum(sum(accumulate(a,max))-sum(accumulate(a,min))+0*a.pop(0)for _ in[*a])
+
+class Solution:
+    def subArrayRanges(self, a: List[int]) -> int:
+        return sum(sub(*[sum(accumulate(a,f))for f in(max,min)])+0*a.pop(0)for _ in[*a])
+
+class Solution:
+    def subArrayRanges(self, a: List[int]) -> int:
+        e=accumulate;return sum(sum(e(a,max))-sum(e(a,min))+0*a.pop(0)for _ in[*a])
+
 test('''
 2104. Sum of Subarray Ranges
 Medium

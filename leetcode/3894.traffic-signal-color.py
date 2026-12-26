@@ -4,6 +4,10 @@ from lc import *
 
 class Solution:
     def trafficSignal(self,t:int)->str:
+        return'Green Orange Invalid Red'.split()[[0,30].index(t) if t in(0,30) else 2+(30<t<91)]
+
+class Solution:
+    def trafficSignal(self,t:int)->str:
         return'Green Orange Invalid Red'.split()[{0:0,30:1}.get(t,2+(30<t<91))]
 
 class Solution:

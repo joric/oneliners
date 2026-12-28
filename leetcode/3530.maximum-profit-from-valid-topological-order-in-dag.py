@@ -36,6 +36,10 @@ class Solution:
     def maxProfit(self, n: int, e: List[List[int]], c: List[int]) -> int:
         r=[(2**i,sum(2**u for u,w in e if w==i),v)for i,v in enumerate(c)];return(f:=cache(lambda m:max([f(m|b)-~m.bit_count()*v for b,p,v in r if m&p+b==p]+[0])))(0)
 
+class Solution:
+    def maxProfit(self, n: int, e: List[List[int]], c: List[int]) -> int:
+        r=[(2**i,sum((w==i)<<u for u,w in e),v)for i,v in enumerate(c)];return(f:=cache(lambda m,k=1:max([f(m|b,k+1)+k*v for b,p,v in r if m&p+b==p]+[0])))(0)
+
 test('''
 3530. Maximum Profit from Valid Topological Order in DAG
 Hard

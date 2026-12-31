@@ -30,6 +30,10 @@ class Solution:
     def kthDistinct(self, a: List[str], k: int) -> str:
         return([x for x in a if a.count(x)<2]+k*[''])[k-1]
 
+class Solution:
+    def kthDistinct(self, a: List[str], k: int) -> str:
+        return[x for x in a+k*['']if a.count(x)<2][k-1]
+
 test('''
 2053. Kth Distinct String in an Array
 Easy

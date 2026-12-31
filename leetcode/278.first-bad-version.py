@@ -1,5 +1,7 @@
 from lc import *
 
+# https://leetcode.com/problems/first-bad-version
+
 def init(n, bad):
     global p
     p = bad
@@ -11,6 +13,12 @@ def isBadVersion(n):
 class Solution:
     def firstBadVersion(self, n: int) -> int:
         return bisect_left(range(n+1),1,key=isBadVersion)
+
+# POTD 2027-01-01
+
+class Solution:
+    def firstBadVersion(self, n: int) -> int:
+        return bisect_left(range(n),1,key=isBadVersion)
 
 test('''
 278. First Bad Version

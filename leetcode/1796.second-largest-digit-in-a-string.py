@@ -25,6 +25,16 @@ class Solution:
     def secondHighest(self, s: str) -> int:
         return int([-1,-1,*filter(s.count,digits)][-2])
 
+# kotlin
+
+'''
+class Solution {
+    fun secondHighest(s: String): Int {
+        return"9876543210//".filter{it in "$s/"}[1]-'0'
+    }
+}
+'''
+
 test('''
 1796. Second Largest Digit in a String
 Easy

@@ -23,6 +23,10 @@ class Solution:
 
 class Solution:
     def secondHighest(self, s: str) -> int:
+        return ord(findall(f'[/{s}]','//'+digits)[-2])-48
+
+class Solution:
+    def secondHighest(self, s: str) -> int:
         return int([-1,-1,*filter(s.count,digits)][-2])
 
 # kotlin

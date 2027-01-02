@@ -72,6 +72,10 @@ class Solution:
     def findPaths(self, m: int, n: int, c: int, i: int, j: int) -> int:
         return(f:=cache(lambda t,z:1>(-1<z<m*99>z%99<n)or sum(f(t-1,z+k)for k in(1,-1,99,-99)if t)))(c,i*99+j)%(10**9+7)
 
+class Solution:
+    def findPaths(self, m: int, n: int, c: int, i: int, j: int) -> int:
+        w=99;return(f:=cache(lambda t,z:(-1<z<m*w>z%w<n)<1or sum(f(t-1,z+k)for k in(1,-1,w,-w)if t)))(c,i*w+j)%(10**9+7)
+
 test('''
 576. Out of Boundary Paths
 Medium
